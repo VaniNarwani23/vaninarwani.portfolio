@@ -165,7 +165,6 @@ function Index() {
       </section>
 
       <figure className="q">
-        <i aria-hidden="true" />
         <p>
           &ldquo;You have the right to perform your actions, but never to the fruits of your
           actions.

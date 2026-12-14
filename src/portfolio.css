@@ -80,7 +80,6 @@ body{background-image:var(--ging);background-size:32px 32px;background-attachmen
 .q{position:relative;margin:44px 30px;padding:40px 30px 26px;border:1px solid var(--line);border-radius:18px;background:var(--card);font-family:'Geist Mono',monospace;font-style:italic;color:var(--mut)}
 .q::before{content:"\201C";position:absolute;left:18px;top:0;font:200px/1 'Instrument Serif',serif;opacity:.09}
 .q p{margin:0;font-size:18px}.q cite{display:block;text-align:right;margin-top:10px;font-size:14px}
-.q i{position:absolute;right:36px;top:-29px;width:32px;height:32px;background:var(--neko) -96px -96px;image-rendering:pixelated}
 #oneko{transform:scale(1.5)}
 #oneko.zz::after{content:"z z";position:absolute;left:22px;top:-6px;font:italic 600 10px "Geist Mono",monospace;color:var(--mut);animation:zz 1.8s ease-in-out infinite}
 @keyframes zz{from{transform:translate(0,4px);opacity:0}50%{opacity:1}to{transform:translate(6px,-10px);opacity:0}}
