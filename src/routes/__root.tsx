@@ -155,7 +155,7 @@ function RootComponent() {
           <Outlet />
         </main>
         <footer className="hl" style={{ borderTop: "1px dashed var(--line)" }}>
-          <p>Designed &amp; developed by Vani Narwani.</p>
+          <p>Designed &amp; Developed by Vani Narwani</p>
           <p>&copy; 2026 All rights reserved.</p>
         </footer>
       </div>

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 const TITLE = "Experience — Vani Narwani";
 const DESCRIPTION =
-  "Experience, education, achievements and certifications of Vani Narwani, full stack developer from Bhopal.";
+  "Internships, education and achievements of Vani Narwani, full stack developer from Bhopal.";
 
 export const Route = createFileRoute("/experience")({
   head: () => ({
@@ -20,22 +20,20 @@ export const Route = createFileRoute("/experience")({
 
 const dashedTop = { borderTop: "1px dashed var(--line)" };
 
-const ACHIEVEMENTS: [string, string, string][] = [
-  ["AI Agents Intensive", "Google & Kaggle", "2026"],
-  ["AI Foundations: How Artificial Intelligence Works", "IBM via Coursera", "2026"],
-  ["Python Web Scraping and Automation", "Udemy", "2025"],
-  ["Full Stack Web Development", "GeeksforGeeks Skill Up", "2025"],
-  ["Deloitte Australia Technology Job Simulation", "Forage", "2025"],
+const ACHIEVEMENTS: [string, string][] = [
+  ["AI Agents Intensive · Google and Kaggle", "2026"],
+  ["AI Foundations: How Artificial Intelligence Works · IBM via Coursera", "2026"],
+  ["Python Web Scraping and Automation · Udemy", "2025"],
+  ["Full Stack Web Development · GeeksforGeeks Skill Up", "2025"],
+  ["Deloitte Australia Technology Job Simulation · Forage", "2025"],
 ];
 
 function Experience() {
   return (
     <div>
       <div className="pg">
-        <h1>/ experience</h1>
-        <p>
-          A few places where I&rsquo;ve put my development and problem-solving skills to work.
-        </p>
+        <h1>Experience</h1>
+        <p>Internships, education and achievements.</p>
       </div>
       <div className="in" style={{ padding: "24px 30px 8px" }}>
         <div className="co">
@@ -49,18 +47,21 @@ function Experience() {
                 workflow.
               </li>
               <li>
-                Used rule-based validation and exception handling to identify incomplete or
-                inconsistent records.
+                Kept data clean with rule-based validation and exception handling, flagging issues
+                before they reached downstream systems.
               </li>
               <li>
-                Escalated unreadable and incomplete records through structured workflows.
+                Escalated incomplete and unreadable records to the right teams through structured
+                workflows.
               </li>
-              <li>Helped maintain data integrity for downstream AI processing.</li>
+              <li>
+                Supported data integrity for downstream AI processing. Received a Certificate of
+                Recognition.
+              </li>
             </ul>
-            <p className="note">Received a Certificate of Recognition.</p>
           </div>
           <div className="d">
-            July 2026 – November 2026
+            Jul 2026 – Nov 2026
             <br />
             Bhopal
           </div>
@@ -72,34 +73,35 @@ function Experience() {
             <div className="r">Full Stack Developer Intern</div>
             <ul>
               <li>
-                Built six full-stack application modules with backend services and responsive
-                React interfaces.
+                Delivered six production-ready full-stack modules with backend API services and
+                responsive React interfaces.
               </li>
               <li>
-                Developed REST APIs using Node.js and Express.js, with input validation and error
-                handling.
+                Built RESTful APIs with Node.js and Express.js, including input validation, error
+                handling and structured logging.
               </li>
               <li>
-                Implemented OAuth and JWT authentication for session management and access
-                control.
+                Implemented OAuth and JWT authentication to protect sessions and control access.
               </li>
-              <li>Designed PostgreSQL schemas and worked on SQL queries.</li>
-              <li>Collaborated through Git, pull requests, and code reviews.</li>
+              <li>
+                Designed PostgreSQL schemas and optimised SQL queries. Worked through code reviews
+                and Git pull requests.
+              </li>
             </ul>
           </div>
           <div className="d">
-            December 2024 – February 2025
+            Dec 2024 – Feb 2025
             <br />
             Remote
           </div>
         </div>
       </div>
       <section className="sec hl">
-        <h2 style={dashedTop}>/ education</h2>
+        <h2 style={dashedTop}>Education</h2>
         <div className="in">
           <div className="row">
             <div>
-              <strong>Bachelor of Computer Applications (BCA)</strong>
+              <strong>Bachelor of Computer Applications</strong>
               <br />
               Barkatullah University, Bhopal
             </div>
@@ -108,15 +110,11 @@ function Experience() {
         </div>
       </section>
       <section className="sec hl" id="achievements">
-        <h2 style={dashedTop}>/ achievements &amp; certifications</h2>
+        <h2 style={dashedTop}>Achievements</h2>
         <div className="in">
-          {ACHIEVEMENTS.map(([name, by, year]) => (
+          {ACHIEVEMENTS.map(([name, year]) => (
             <div className="row" key={name}>
-              <div>
-                <strong>{name}</strong>
-                <br />
-                {by}
-              </div>
+              <div>{name}</div>
               <small>{year}</small>
             </div>
           ))}

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 const TITLE = "Projects — Vani Narwani";
 const DESCRIPTION =
-  "Projects by Vani Narwani: Charchit, a QR + NFC customer engagement platform, and Portfoli-ai, an AI-powered portfolio builder.";
+  "Projects by Vani Narwani: Charchit, a QR + NFC customer engagement platform, and Portfoli-ai, an AI portfolio builder.";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
@@ -22,8 +22,8 @@ function Projects() {
   return (
     <div>
       <div className="pg">
-        <h1>/ projects</h1>
-        <p>A couple of things I&rsquo;ve been building.</p>
+        <h1>Projects</h1>
+        <p>One for local businesses, one for developers.</p>
       </div>
       <div className="in" style={{ padding: "24px 30px" }}>
         <article className="pr">
@@ -33,43 +33,21 @@ function Projects() {
           </div>
           <p className="k">QR + NFC customer engagement platform</p>
           <p>
-            A platform for local businesses in India. Customers can scan a QR code or tap an NFC
-            standee to leave feedback, visit a business page, contact a shop, or pay through UPI.
-          </p>
-          <h4>Customer-facing features</h4>
-          <ul>
-            <li>
-              Built dynamic QR destinations that let businesses update links without reprinting
-              their standees.
-            </li>
-            <li>
-              Developed business profiles and customer feedback workflows for multiple businesses.
-            </li>
-            <li>
-              Integrated AI-assisted review drafting to help customers turn genuine feedback into
-              ready-to-post reviews.
-            </li>
-            <li>Supported QR and NFC-based interactions for different business use cases.</li>
-          </ul>
-          <h4>Admin dashboard &amp; platform management</h4>
-          <p>
-            Built a centralised admin panel for managing Charchit&rsquo;s operations, business
-            onboarding, growth, and commerce workflows.
+            A platform for local businesses and shops in India. A customer scans a QR code or taps
+            an NFC standee to give feedback, visit the shop&rsquo;s page, contact the shop or pay
+            by UPI.
           </p>
           <ul>
             <li>
-              <b>Operations:</b> Order pipeline, QR/NFC inventory, shops and access management.
+              Dynamic QR codes update their destination URL without reprinting standees, so shops
+              avoid recurring print costs.
             </li>
             <li>
-              <b>Growth:</b> Shop onboarding, growth overview, affiliate partners, associates, and
-              storefront management.
+              AI-assisted review drafting turns genuine feedback into ready-to-post reviews.
             </li>
             <li>
-              <b>Commerce:</b> Subscription plans, access entitlements, stand catalogue, and store
-              templates.
-            </li>
-            <li>
-              <b>Administration:</b> Platform audit logs for tracking administrative activity.
+              Business profiles, authentication and feedback management support multiple
+              businesses.
             </li>
           </ul>
           <div className="tags">
@@ -85,19 +63,18 @@ function Projects() {
             <h3>Portfoli-ai</h3>
             <span className="yr">2026</span>
           </div>
-          <p className="k">AI-powered portfolio builder</p>
+          <p className="k">AI portfolio builder &middot; OpenAI &times; Outskill AI Builders Hackathon</p>
           <p>
-            An AI-powered platform that helps developers create personalised portfolios from their
-            professional information. Built independently and selected among the top 1,000
-            participants out of 10,000+ in the OpenAI &times; Outskill AI Builders Hackathon.
+            An AI-powered platform that generates personalised developer portfolios. Built
+            independently and selected among the top 1,000 of 10,000+ applicants.
           </p>
           <ul>
-            <li>Built authentication using OAuth 2.0 and role-based access control.</li>
-            <li>Developed typed API workflows using tRPC and Prisma.</li>
-            <li>Integrated AI-powered job suggestions and interview preparation features.</li>
             <li>
-              Explored workflows for turning developer information into personalised portfolio
-              content.
+              OAuth 2.0 authentication and role-based access control with tRPC APIs and the Prisma
+              ORM.
+            </li>
+            <li>
+              AI-driven job suggestions and interview preparation for end-to-end career readiness.
             </li>
           </ul>
           <div className="tags">
