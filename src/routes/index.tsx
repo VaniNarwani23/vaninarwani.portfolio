@@ -7,7 +7,7 @@ import { TechStack } from "@/components/site/TechStack";
 
 const TITLE = "Vani Narwani — Full Stack Developer";
 const DESCRIPTION =
-  "Vani Narwani is a full-stack developer in Bhopal building web applications where thoughtful design meets clean, scalable code.";
+  "Vani Narwani is a full-stack developer building web applications where thoughtful design meets clean, scalable code.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -55,10 +55,9 @@ function Index() {
             </span>
           </h1>
           <p className="sub">
-            Full-stack developer in Bhopal. I build web applications where thoughtful design meets
-            clean, scalable code. I enjoy turning ideas into working products, exploring new
-            technologies, and figuring out how things work behind the scenes. Currently exploring
-            new opportunities to build, learn, and contribute.
+            Full-stack developer and BCA student. I build web apps where thoughtful design meets
+            clean code by day, and tinker with AI side projects by night. Occasionally the
+            tinkering turns into the product.
           </p>
         </div>
         <IdCard />
