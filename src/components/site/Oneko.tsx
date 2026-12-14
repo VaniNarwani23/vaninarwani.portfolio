@@ -60,7 +60,7 @@ const SPRITES: Record<string, readonly Frame[]> = {
 const NEKO_SPEED = 10;
 
 const PAW_SVG =
-  '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="#f282ae" aria-hidden="true"><ellipse cx="12" cy="16.5" rx="5.6" ry="4.6"/><ellipse cx="4.6" cy="10.6" rx="2.3" ry="3"/><ellipse cx="9.2" cy="6" rx="2.3" ry="3.1"/><ellipse cx="14.8" cy="6" rx="2.3" ry="3.1"/><ellipse cx="19.4" cy="10.6" rx="2.3" ry="3"/></svg>';
+  '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="#fff" stroke="#2a2a2a" stroke-width="1.1" aria-hidden="true"><ellipse cx="12" cy="16.5" rx="5.6" ry="4.6"/><ellipse cx="4.6" cy="10.6" rx="2.3" ry="3"/><ellipse cx="9.2" cy="6" rx="2.3" ry="3.1"/><ellipse cx="14.8" cy="6" rx="2.3" ry="3.1"/><ellipse cx="19.4" cy="10.6" rx="2.3" ry="3"/></svg>';
 
 const HEART_SVG =
   '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="#e8517a" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 2.8 4.5 6.4 4.5c2.2 0 3.9 1.2 5.6 3.3 1.7-2.1 3.4-3.3 5.6-3.3 3.6 0 5.5 3.7 4 7.2C19.5 16.4 12 21 12 21z"/></svg>';
