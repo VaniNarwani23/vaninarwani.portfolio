@@ -101,7 +101,6 @@ export function IdCard() {
               </span>
             </span>
             <span className="face back">
-              <img className="pwbg" src={photo.url} alt="" aria-hidden="true" />
               <span className="pw">
                 <img
                   alt="Photo of Vani smiling"
