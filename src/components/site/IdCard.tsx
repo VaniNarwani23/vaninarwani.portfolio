@@ -60,11 +60,33 @@ function ViewCount() {
   );
 }
 
+const INTRO_TO_AVATAR_MS = 1200;
+const INTRO_BACK_TO_PHOTO_MS = 3200;
+
 export function IdCard() {
-  const [flipped, setFlipped] = useState(false);
+  // flipped = her real photo is showing; the card starts and rests on the photo
+  const [flipped, setFlipped] = useState(true);
   const swingRef = useRef<HTMLDivElement>(null);
+  const introRef = useRef<number[]>([]);
+
+  const stopIntro = () => {
+    introRef.current.forEach((id) => window.clearTimeout(id));
+    introRef.current = [];
+  };
+
+  // On every load: photo, a flip to the avatar, then back to the photo,
+  // so visitors see that the card turns
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    introRef.current = [
+      window.setTimeout(() => setFlipped(false), INTRO_TO_AVATAR_MS),
+      window.setTimeout(() => setFlipped(true), INTRO_BACK_TO_PHOTO_MS),
+    ];
+    return stopIntro;
+  }, []);
 
   const flip = () => {
+    stopIntro();
     setFlipped((v) => !v);
     const el = swingRef.current;
     if (el) {
@@ -82,7 +104,7 @@ export function IdCard() {
           className="flip"
           type="button"
           aria-pressed={flipped}
-          aria-label="ID card with my avatar on the front and my photo on the back. Tap to flip it"
+          aria-label="Card with my photo on one side and my avatar on the other. Tap to flip it"
           onClick={flip}
         >
           <span className="flip-in">
@@ -93,6 +115,7 @@ export function IdCard() {
                   src={avatar.url}
                   width={640}
                   height={640}
+                  fetchPriority="low"
                 />
               </span>
               <span className="info">
@@ -107,14 +130,13 @@ export function IdCard() {
                   src={photo.url}
                   width={400}
                   height={721}
-                  fetchPriority="low"
+                  fetchPriority="high"
                 />
               </span>
             </span>
           </span>
         </button>
       </div>
-      <p className="tip">Tap the card to flip it</p>
       <ViewCount />
     </div>
   );
