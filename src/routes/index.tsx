@@ -173,7 +173,7 @@ function Index() {
           Never consider yourself to be the cause of the results of your activities, nor be
           attached to inaction.&rdquo;
         </p>
-        <cite>&mdash; Bhagavad Gita</cite>
+        <cite>&mdash; Bhagavad Gita 2.47</cite>
       </figure>
 
       <div className="cta hl" style={dashedTop}>
