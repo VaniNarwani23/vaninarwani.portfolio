@@ -43,7 +43,7 @@ function Index() {
         <div className="hero-txt">
           <h1>
             <span className="u">
-              Hi, I&rsquo;m Vani Narwani
+              Hi, I&rsquo;m Vani
               <svg viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true">
                 <path
                   d="M2 6 C 40 1, 80 9, 120 5 S 200 2, 240 6 S 285 7, 298 4"
