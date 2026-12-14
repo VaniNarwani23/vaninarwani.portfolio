@@ -13,6 +13,11 @@ const SPRITES: Record<string, readonly Frame[]> = {
     [-6, 0],
     [-7, 0],
   ],
+  // facing the screen with both front paws up
+  paws: [
+    [-7, -1],
+    [-6, -2],
+  ],
   tired: [[-3, -2]],
   sleeping: [
     [-2, 0],
@@ -53,6 +58,61 @@ const SPRITES: Record<string, readonly Frame[]> = {
 };
 
 const NEKO_SPEED = 10;
+
+const PAW_SVG =
+  '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="#f282ae" aria-hidden="true"><ellipse cx="12" cy="16.5" rx="5.6" ry="4.6"/><ellipse cx="4.6" cy="10.6" rx="2.3" ry="3"/><ellipse cx="9.2" cy="6" rx="2.3" ry="3.1"/><ellipse cx="14.8" cy="6" rx="2.3" ry="3.1"/><ellipse cx="19.4" cy="10.6" rx="2.3" ry="3"/></svg>';
+
+// A heart drawn out of little paw prints that pops up above the cat and floats away.
+function pawHeart(x: number, y: number) {
+  const size = 84;
+  const box = document.createElement("div");
+  box.className = "neko-heart";
+  box.setAttribute("aria-hidden", "true");
+  const left = Math.min(Math.max(8, x - size / 2), window.innerWidth - size - 8);
+  const top = Math.max(8, y - size - 34);
+  Object.assign(box.style, {
+    position: "fixed",
+    left: `${left}px`,
+    top: `${top}px`,
+    width: `${size}px`,
+    height: `${size}px`,
+    pointerEvents: "none",
+    zIndex: "2147483646",
+  });
+  const count = 14;
+  for (let k = 0; k < count; k++) {
+    const t = (k / count) * Math.PI * 2;
+    const hx = 16 * Math.sin(t) ** 3;
+    const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+    const paw = document.createElement("span");
+    Object.assign(paw.style, {
+      position: "absolute",
+      width: "15px",
+      height: "15px",
+      left: `${size / 2 + hx * 2.2 - 7.5}px`,
+      top: `${size / 2 + hy * 2.2 - 10}px`,
+    });
+    paw.innerHTML = PAW_SVG;
+    box.appendChild(paw);
+    paw.animate(
+      [
+        { transform: "scale(0)", opacity: 0 },
+        { transform: "scale(1.25)", opacity: 1, offset: 0.7 },
+        { transform: "scale(1)", opacity: 1 },
+      ],
+      { duration: 320, delay: k * 45, fill: "both", easing: "ease-out" },
+    );
+  }
+  document.body.appendChild(box);
+  const fade = box.animate(
+    [
+      { transform: "translateY(0)", opacity: 1 },
+      { transform: "translateY(-26px)", opacity: 0 },
+    ],
+    { duration: 700, delay: 1700, fill: "forwards", easing: "ease-in" },
+  );
+  fade.onfinish = () => box.remove();
+}
 
 // Cat coat: golden & white in dark mode, black & white in light mode.
 function coat(img: HTMLImageElement, fur: number, darkCoat: boolean): string | null {
@@ -145,6 +205,15 @@ export function Oneko() {
     let frameCount = 0;
     let idleTime = 0;
     let last = 0;
+    let loveFrames = 0;
+
+    // tapping the cat itself: it lifts its paws to the screen and makes a heart
+    const onTap = (e: PointerEvent) => {
+      if (Math.abs(e.clientX - posX) > 28 || Math.abs(e.clientY - posY) > 28) return;
+      if (loveFrames > 0) return;
+      loveFrames = 24;
+      pawHeart(posX, posY);
+    };
 
     const onMove = (e: MouseEvent) => {
       mouseX = e.clientX;
@@ -190,6 +259,13 @@ export function Oneko() {
 
       const frame = () => {
         frameCount += 1;
+        if (loveFrames > 0) {
+          neko.classList.remove("zz");
+          setSprite("paws", Math.floor(loveFrames / 2));
+          loveFrames -= 1;
+          idleTime = 0;
+          return;
+        }
         const diffX = posX - mouseX;
         const diffY = posY - mouseY;
         const distance = Math.sqrt(diffX ** 2 + diffY ** 2);
@@ -233,6 +309,7 @@ export function Oneko() {
 
       document.addEventListener("mousemove", onMove);
       document.addEventListener("pointerdown", onMove);
+      document.addEventListener("pointerdown", onTap);
       raf = window.requestAnimationFrame(tick);
     }
 
@@ -242,6 +319,8 @@ export function Oneko() {
       document.removeEventListener("pointerdown", onMove);
       observer.disconnect();
       darkQuery.removeEventListener("change", applyCoat);
+      document.removeEventListener("pointerdown", onTap);
+      document.querySelectorAll(".neko-heart").forEach((n) => n.remove());
       el?.remove();
     };
   }, []);
