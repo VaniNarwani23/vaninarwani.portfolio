@@ -150,3 +150,6 @@ body{background-image:var(--ging);background-size:32px 32px;background-attachmen
 /* Same soft pink-and-white checks across the whole page, not only inside the centre column */
 body{background-image:linear-gradient(var(--wrap),var(--wrap)),var(--ging)}
 .wrap{background:transparent}
+/* Sleeping cat: the floating "z z" is white on the dark theme */
+:root[data-theme="dark"] #oneko.zz::after{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #oneko.zz::after{color:#fff}}

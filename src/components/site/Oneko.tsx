@@ -83,7 +83,10 @@ function coat(img: HTMLImageElement, fur: number, darkCoat: boolean): string | n
             (cx <= 8 && cy >= 22 && cy <= 26)
           )
         : cy >= 22 || (cx >= 12 && cx <= 19 && cy >= 13);
-      if ((o[i] ?? 0) > 128) {
+      // the "z z" drawn above the sleeping cat stays white on the golden coat
+      const sleepZ =
+        !darkCoat && x >> 5 === 2 && ((y >> 5 === 0 && cy <= 14 && cx <= 22) || (y >> 5 === 1 && cy <= 11));
+      if ((o[i] ?? 0) > 128 && !sleepZ) {
         if (x >> 5 === 3 && y >> 5 === 2 && cx >= 14 && cx <= 17 && cy >= 12 && cy <= 15) {
           set(i, 0xf2849c);
         } else if (!belly) {
