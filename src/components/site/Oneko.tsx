@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import meowSound from "@/assets/kitten-meow.mp3.asset.json";
+import meowSound from "@/assets/soft-kitten-mew.mp3.asset.json";
 import { ONEKO_SPRITE } from "@/data/oneko-sprite";
 
 // The pixel cat that follows the cursor. Based on oneko.js: https://github.com/adryd325/oneko.js
@@ -213,12 +213,12 @@ export function Oneko() {
     let idleTime = 0;
     let last = 0;
     let loveFrames = 0;
-    // a real kitten meow, loaded the first time the cat is tapped
+    // a soft real kitten mew, loaded the first time the cat is tapped
     let meow: HTMLAudioElement | null = null;
     const playMeow = () => {
       if (!meow) {
         meow = new Audio(meowSound.url);
-        meow.volume = 0.6;
+        meow.volume = 0.45;
       }
       meow.currentTime = 0;
       void meow.play().catch(() => {});
