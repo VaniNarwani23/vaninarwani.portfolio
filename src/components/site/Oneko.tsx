@@ -83,10 +83,18 @@ function coat(img: HTMLImageElement, fur: number, darkCoat: boolean): string | n
             (cx <= 8 && cy >= 22 && cy <= 26)
           )
         : cy >= 22 || (cx >= 12 && cx <= 19 && cy >= 13);
-      // the "z z" drawn above the sleeping cat stays white on the golden coat
+      // erase the pixel "Z"s drawn above the sleeping cat: only the floating "z z" shows
+      const tileY = y >> 5;
       const sleepZ =
-        !darkCoat && x >> 5 === 2 && ((y >> 5 === 0 && cy <= 14 && cx <= 22) || (y >> 5 === 1 && cy <= 11));
-      if ((o[i] ?? 0) > 128 && !sleepZ) {
+        x >> 5 === 2 &&
+        ((tileY === 0 &&
+          ((cy <= 13 && cx <= 22) || (cy === 14 && (cx <= 13 || (cx >= 18 && cx <= 20))))) ||
+          (tileY === 1 && cy <= 11));
+      if (sleepZ) {
+        p[i + 3] = 0;
+        continue;
+      }
+      if ((o[i] ?? 0) > 128) {
         if (x >> 5 === 3 && y >> 5 === 2 && cx >= 14 && cx <= 17 && cy >= 12 && cy <= 15) {
           set(i, 0xf2849c);
         } else if (!belly) {
