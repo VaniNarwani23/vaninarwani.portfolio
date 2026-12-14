@@ -86,10 +86,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Vani Narwani — Full Stack Developer" },
-      { name: "description", content: "Vani Narwani is a full stack developer building web apps, REST APIs and AI products with React, Node.js, Python and PostgreSQL." },
+      { name: "description", content: "Vani Narwani is a full-stack developer in Bhopal building web applications where thoughtful design meets clean, scalable code." },
       { name: "author", content: "Vani Narwani" },
       { property: "og:title", content: "Vani Narwani — Full Stack Developer" },
-      { property: "og:description", content: "Vani Narwani is a full stack developer building web apps, REST APIs and AI products with React, Node.js, Python and PostgreSQL." },
+      { property: "og:description", content: "Vani Narwani is a full-stack developer in Bhopal building web applications where thoughtful design meets clean, scalable code." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -155,7 +155,7 @@ function RootComponent() {
           <Outlet />
         </main>
         <footer className="hl" style={{ borderTop: "1px dashed var(--line)" }}>
-          <p>Designed &amp; Developed by Vani Narwani</p>
+          <p>Designed &amp; developed by Vani Narwani.</p>
           <p>&copy; 2026 All rights reserved.</p>
         </footer>
       </div>
