@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio styling
+- The site's look lives in `src/portfolio.css`, ported verbatim from the owner's original HTML file and loaded unlayered after Tailwind; pages use its class names, not Tailwind utilities. Why: the owner asked for the site to look exactly like the original.
+- Shared nav, footer, command palette and cursor cat render in `src/routes/__root.tsx`; each page (`/`, `/projects`, `/experience`, `/resume`) is its own route. Why: the original hash views become real, shareable pages.

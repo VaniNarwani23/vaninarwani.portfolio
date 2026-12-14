@@ -8,9 +8,13 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import portfolioCss from "../portfolio.css?url";
+import { CommandPalette } from "../components/site/CommandPalette";
+import { Oneko } from "../components/site/Oneko";
+import { SiteNav } from "../components/site/SiteNav";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -81,20 +85,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Vani Narwani — Full Stack Developer" },
+      { name: "description", content: "Vani Narwani is a full stack developer building web apps, REST APIs and AI products with React, Node.js, Python and PostgreSQL." },
+      { name: "author", content: "Vani Narwani" },
+      { property: "og:title", content: "Vani Narwani — Full Stack Developer" },
+      { property: "og:description", content: "Vani Narwani is a full stack developer building web apps, REST APIs and AI products with React, Node.js, Python and PostgreSQL." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap",
       },
+      { rel: "stylesheet", href: appCss },
+      { rel: "stylesheet", href: portfolioCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -104,11 +111,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+const THEME_SCRIPT =
+  "try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}";
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        {/* Applies the saved light/dark choice before the first paint, so the page never flashes. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
         {children}
@@ -120,11 +132,35 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+      if (e.key === "Escape") setSearchOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="wrap">
+        <SiteNav onSearch={() => setSearchOpen(true)} />
+        <main>
+          <Outlet />
+        </main>
+        <footer className="hl" style={{ borderTop: "1px dashed var(--line)" }}>
+          <p>Designed &amp; Developed by Vani Narwani</p>
+          <p>&copy; 2026 All rights reserved.</p>
+        </footer>
+      </div>
+      <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <Oneko />
     </QueryClientProvider>
   );
 }
