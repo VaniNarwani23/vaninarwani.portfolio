@@ -62,54 +62,60 @@ const NEKO_SPEED = 10;
 const PAW_SVG =
   '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="#f282ae" aria-hidden="true"><ellipse cx="12" cy="16.5" rx="5.6" ry="4.6"/><ellipse cx="4.6" cy="10.6" rx="2.3" ry="3"/><ellipse cx="9.2" cy="6" rx="2.3" ry="3.1"/><ellipse cx="14.8" cy="6" rx="2.3" ry="3.1"/><ellipse cx="19.4" cy="10.6" rx="2.3" ry="3"/></svg>';
 
-// A heart drawn out of little paw prints that pops up above the cat and floats away.
+const HEART_SVG =
+  '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="#e8517a" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 2.8 4.5 6.4 4.5c2.2 0 3.9 1.2 5.6 3.3 1.7-2.1 3.4-3.3 5.6-3.3 3.6 0 5.5 3.7 4 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+
+// Two little paws with a small heart between them, popping up above the cat and floating away.
 function pawHeart(x: number, y: number) {
-  const size = 84;
+  const width = 62;
+  const height = 26;
   const box = document.createElement("div");
   box.className = "neko-heart";
   box.setAttribute("aria-hidden", "true");
-  const left = Math.min(Math.max(8, x - size / 2), window.innerWidth - size - 8);
-  const top = Math.max(8, y - size - 34);
+  const left = Math.min(Math.max(8, x - width / 2), window.innerWidth - width - 8);
+  const top = Math.max(8, y - height - 30);
   Object.assign(box.style, {
     position: "fixed",
     left: `${left}px`,
     top: `${top}px`,
-    width: `${size}px`,
-    height: `${size}px`,
+    width: `${width}px`,
+    height: `${height}px`,
     pointerEvents: "none",
     zIndex: "2147483646",
   });
-  const count = 14;
-  for (let k = 0; k < count; k++) {
-    const t = (k / count) * Math.PI * 2;
-    const hx = 16 * Math.sin(t) ** 3;
-    const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-    const paw = document.createElement("span");
-    Object.assign(paw.style, {
+  const parts = [
+    { kind: "paw", svg: PAW_SVG, size: 20, left: 0, top: 6, tilt: -18, delay: 0 },
+    { kind: "paw", svg: PAW_SVG, size: 20, left: 42, top: 6, tilt: 18, delay: 0 },
+    { kind: "heart", svg: HEART_SVG, size: 13, left: 24.5, top: 2, tilt: 0, delay: 180 },
+  ];
+  for (const part of parts) {
+    const el = document.createElement("span");
+    el.dataset["part"] = part.kind;
+    Object.assign(el.style, {
       position: "absolute",
-      width: "15px",
-      height: "15px",
-      left: `${size / 2 + hx * 2.2 - 7.5}px`,
-      top: `${size / 2 + hy * 2.2 - 10}px`,
+      width: `${part.size}px`,
+      height: `${part.size}px`,
+      left: `${part.left}px`,
+      top: `${part.top}px`,
     });
-    paw.innerHTML = PAW_SVG;
-    box.appendChild(paw);
-    paw.animate(
+    el.innerHTML = part.svg;
+    box.appendChild(el);
+    el.animate(
       [
-        { transform: "scale(0)", opacity: 0 },
-        { transform: "scale(1.25)", opacity: 1, offset: 0.7 },
-        { transform: "scale(1)", opacity: 1 },
+        { transform: `rotate(${part.tilt}deg) scale(0)`, opacity: 0 },
+        { transform: `rotate(${part.tilt}deg) scale(1.25)`, opacity: 1, offset: 0.7 },
+        { transform: `rotate(${part.tilt}deg) scale(1)`, opacity: 1 },
       ],
-      { duration: 320, delay: k * 45, fill: "both", easing: "ease-out" },
+      { duration: 320, delay: part.delay, fill: "both", easing: "ease-out" },
     );
   }
   document.body.appendChild(box);
   const fade = box.animate(
     [
       { transform: "translateY(0)", opacity: 1 },
-      { transform: "translateY(-26px)", opacity: 0 },
+      { transform: "translateY(-22px)", opacity: 0 },
     ],
-    { duration: 700, delay: 1700, fill: "forwards", easing: "ease-in" },
+    { duration: 700, delay: 1500, fill: "forwards", easing: "ease-in" },
   );
   fade.onfinish = () => box.remove();
 }
@@ -207,7 +213,7 @@ export function Oneko() {
     let last = 0;
     let loveFrames = 0;
 
-    // tapping the cat itself: it lifts its paws to the screen and makes a heart
+    // tapping the cat itself: it lifts its paws to the screen and shows two paws with a small heart
     const onTap = (e: PointerEvent) => {
       if (Math.abs(e.clientX - posX) > 28 || Math.abs(e.clientY - posY) > 28) return;
       if (loveFrames > 0) return;
