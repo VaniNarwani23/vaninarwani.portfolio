@@ -55,10 +55,8 @@ function Index() {
             </span>
           </h1>
           <p className="sub">
-            Full-stack developer in Bhopal. I build web applications where thoughtful design meets
-            clean, scalable code. I enjoy turning ideas into working products, exploring new
-            technologies, and figuring out how things work behind the scenes. Currently exploring
-            new opportunities to build, learn, and contribute.
+            Full-stack developer. I build web applications where thoughtful design meets clean,
+            scalable code.
           </p>
         </div>
         <IdCard />
