@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import avatar from "@/assets/avatar.jpg.asset.json";
+import avatar from "@/assets/avatar-square.jpg.asset.json";
 import photo from "@/assets/photo.jpg.asset.json";
 
 const COUNTER = "https://abacus.jasoncameron.dev";
@@ -91,8 +91,8 @@ export function IdCard() {
                 <img
                   alt="Cartoon avatar of Vani with glasses and a pink bow"
                   src={avatar.url}
-                  width={391}
-                  height={391}
+                  width={640}
+                  height={640}
                 />
               </span>
               <span className="info">
@@ -101,6 +101,7 @@ export function IdCard() {
               </span>
             </span>
             <span className="face back">
+              <img className="pwbg" src={photo.url} alt="" aria-hidden="true" />
               <span className="pw">
                 <img
                   alt="Photo of Vani smiling"

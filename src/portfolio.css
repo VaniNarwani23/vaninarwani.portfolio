@@ -144,3 +144,9 @@ body{background-image:var(--ging);background-size:32px 32px;background-attachmen
 .face .info{margin:auto 0;gap:.35em;padding:0 .6em}
 .face .rl{font:500 .82em/1.2 'Geist',sans-serif;letter-spacing:.04em;color:#5b5b5b}
 .face.back .pw{margin:0;max-width:none;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+/* Taller card so the real photo on the back is shown whole, over a soft blurred copy of itself */
+.flip{height:calc(var(--cw)*1.5)}
+.face.back{background:#1a1320}
+.face.back .pwbg{position:absolute;inset:-12%;width:124%;height:124%;max-width:none;object-fit:cover;filter:blur(14px) brightness(.85)}
+.face.back .pw{position:relative;background:none}
+.face.back .pw img{object-fit:contain}
