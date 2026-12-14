@@ -64,12 +64,6 @@ export function IdCard() {
   const [flipped, setFlipped] = useState(false);
   const swingRef = useRef<HTMLDivElement>(null);
 
-  // Every load starts on the avatar, then turns over to the photo, so visitors see the card flips
-  useEffect(() => {
-    const t = window.setTimeout(() => setFlipped(true), 700);
-    return () => window.clearTimeout(t);
-  }, []);
-
   const flip = () => {
     setFlipped((v) => !v);
     const el = swingRef.current;
@@ -113,12 +107,14 @@ export function IdCard() {
                   src={photo.url}
                   width={400}
                   height={721}
+                  fetchPriority="low"
                 />
               </span>
             </span>
           </span>
         </button>
       </div>
+      <p className="tip">Tap the card to flip it</p>
       <ViewCount />
     </div>
   );
