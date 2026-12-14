@@ -154,3 +154,16 @@ body{background-image:linear-gradient(var(--wrap),var(--wrap)),var(--ging)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #oneko.zz::after{color:#fff}}
 /* Light mode: thinner white veil so the pink-and-white checks read a little stronger */
 :root{--wrap:rgba(255,253,252,.8)}
+
+/* Copy refresh: longer hero intro, tech list inside About, sub-headings in project cards */
+.hero .sub{max-width:46ch;font-size:clamp(16px,2vw,18.5px);line-height:1.6}
+.hero .hero-txt .btn{margin-top:20px}
+.ab-t ul{margin:0 0 16px;padding-left:20px;list-style:disc;max-width:62ch;font:15px/1.9 'Geist Mono',monospace;color:var(--fg)}
+.ab-t #stack{scroll-margin-top:80px}
+.sec .in .lead{margin:0 0 16px;color:var(--mut)}
+.sec .in>.btn{margin-top:14px}
+.pr h4{margin:14px 0 8px;font:600 15.5px/1.3 'Geist',sans-serif}
+.pr li b{color:var(--fg);font-weight:600}
+.pr ul{margin-bottom:12px}
+.co .note{margin:8px 0 0;font-size:15.5px}
+.cta .cl{justify-content:center;margin-top:22px}
