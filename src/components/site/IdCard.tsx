@@ -87,12 +87,6 @@ export function IdCard() {
         >
           <span className="flip-in">
             <span className="face front">
-              <i className="slot" />
-              <span className="ttl">
-                Full Stack
-                <br />
-                Developer
-              </span>
               <span className="ph">
                 <img
                   alt="Cartoon avatar of Vani with glasses and a pink bow"
@@ -103,12 +97,10 @@ export function IdCard() {
               </span>
               <span className="info">
                 <b className="nm">VANI NARWANI</b>
-                <span className="lc">Bhopal, IND</span>
+                <span className="rl">Full Stack Developer</span>
               </span>
-              <i className="bar" />
             </span>
             <span className="face back">
-              <i className="slot" />
               <span className="pw">
                 <img
                   alt="Photo of Vani smiling"
