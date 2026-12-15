@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import resumePdf from "@/assets/Vani_Narwani_Resume.pdf.asset.json";
-import page1 from "@/assets/resume-1.png.asset.json";
-import page2 from "@/assets/resume-2.png.asset.json";
+const RESUME_PDF_URL = "/media/Vani_Narwani_Resume.pdf";
+const PAGE1_URL = "/media/resume-1.png";
+const PAGE2_URL = "/media/resume-2.png";
 
 const TITLE = "Resume — Vani Narwani";
 const DESCRIPTION = "View the resume of Vani Narwani, full stack developer, or download the PDF.";
@@ -30,14 +30,14 @@ function Resume() {
       </div>
       <div className="in" style={{ padding: "24px 30px" }}>
         <div className="rs">
-          <a className="btn dl-link" href={resumePdf.url} download="Vani_Narwani_Resume.pdf">
+          <a className="btn dl-link" href={RESUME_PDF_URL} download="Vani_Narwani_Resume.pdf">
             Download resume (PDF)
           </a>
         </div>
         <div className="pv">
           <img
             alt="Resume of Vani Narwani, page 1"
-            src={page1.url}
+            src={PAGE1_URL}
             width={745}
             height={1053}
             fetchPriority="high"
@@ -46,7 +46,7 @@ function Resume() {
         <div className="pv">
           <img
             alt="Resume of Vani Narwani, page 2"
-            src={page2.url}
+            src={PAGE2_URL}
             width={745}
             height={1053}
             loading="lazy"

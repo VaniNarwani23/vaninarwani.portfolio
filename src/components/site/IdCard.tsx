@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
-import avatar from "@/assets/avatar-square.jpg.asset.json";
-import photo from "@/assets/photo.jpg.asset.json";
+const AVATAR_URL = "/media/avatar-square.jpg";
+const PHOTO_URL = "/media/photo.jpg";
 
 const COUNTER = "https://abacus.jasoncameron.dev";
 const COUNTER_KEY = "vani-narwani-portfolio/visitors";
@@ -112,7 +112,7 @@ export function IdCard() {
               <span className="ph">
                 <img
                   alt="Cartoon avatar of Vani with glasses and a pink bow"
-                  src={avatar.url}
+                  src={AVATAR_URL}
                   width={640}
                   height={640}
                   fetchPriority="low"
@@ -127,7 +127,7 @@ export function IdCard() {
               <span className="pw">
                 <img
                   alt="Photo of Vani smiling"
-                  src={photo.url}
+                  src={PHOTO_URL}
                   width={400}
                   height={721}
                   fetchPriority="high"

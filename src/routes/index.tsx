@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import banner from "@/assets/banner.jpg.asset.json";
+const BANNER_URL = "/media/cover.jpg";
 import { Heatmap } from "@/components/site/Heatmap";
 import { IdCard } from "@/components/site/IdCard";
 import { TechStack } from "@/components/site/TechStack";
@@ -33,7 +33,7 @@ function Index() {
       <div className="banner">
         <img
           alt="Soft pink evening primrose flowers in the dusk"
-          src={banner.url}
+          src={BANNER_URL}
           width={735}
           height={245}
           fetchPriority="high"

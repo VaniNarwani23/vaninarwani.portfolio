@@ -32,3 +32,6 @@ use the editor.
 ## Portfolio styling
 - The site's look lives in `src/portfolio.css`, ported verbatim from the owner's original HTML file and loaded unlayered after Tailwind; pages use its class names, not Tailwind utilities. Why: the owner asked for the site to look exactly like the original.
 - Shared nav, footer, command palette and cursor cat render in `src/routes/__root.tsx`; each page (`/`, `/projects`, `/experience`, `/resume`) is its own route. Why: the original hash views become real, shareable pages.
+
+## Media files
+- Pictures, the resume PDF and the cat sound live as real files in `public/media/` and are referenced by `/media/...` paths, not through `.asset.json` pointers. Why: the owner runs the site from a GitHub clone on her own computer, where Lovable asset URLs do not load.
