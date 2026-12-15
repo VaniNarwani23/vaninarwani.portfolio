@@ -4,7 +4,9 @@ const AVATAR_URL = "/media/avatar-square.jpg";
 const PHOTO_URL = "/media/photo.jpg";
 
 const COUNTER = "https://abacus.jasoncameron.dev";
-const COUNTER_KEY = "vani-narwani-portfolio/visitors";
+const COUNTER_KEY = "vani-narwani-portfolio/visitors-2";
+// Bump both this and COUNTER_KEY together to restart the count from zero
+const SEEN_KEY = "counted-2";
 
 function ViewCount() {
   const [count, setCount] = useState<string | null>(null);
@@ -13,7 +15,7 @@ function ViewCount() {
     let cancelled = false;
     let seen = false;
     try {
-      seen = !!localStorage.getItem("counted");
+      seen = !!localStorage.getItem(SEEN_KEY);
     } catch {
       // storage unavailable: count this visit
     }
@@ -26,7 +28,7 @@ function ViewCount() {
         if (cancelled) return;
         setCount(String(Number(d.value)));
         try {
-          localStorage.setItem("counted", "1");
+          localStorage.setItem(SEEN_KEY, "1");
         } catch {
           // ignore
         }
