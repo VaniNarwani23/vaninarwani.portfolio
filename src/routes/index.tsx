@@ -4,7 +4,7 @@ import { Heatmap } from "@/components/site/Heatmap";
 import { IdCard } from "@/components/site/IdCard";
 import { TechStack } from "@/components/site/TechStack";
 
-const BANNER_URL = "/media/cover.jpg";
+const BANNER_URL ="media/cover.jpg";
 
 const TITLE = "Vani Narwani — Full Stack Developer";
 const DESCRIPTION =
