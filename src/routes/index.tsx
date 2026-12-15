@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import banner from "@/assets/banner.jpg.asset.json";
 import { Heatmap } from "@/components/site/Heatmap";
 import { IdCard } from "@/components/site/IdCard";
 import { TechStack } from "@/components/site/TechStack";
+
+const BANNER_URL = "/media/cover.jpg";
 
 const TITLE = "Vani Narwani — Full Stack Developer";
 const DESCRIPTION =
@@ -33,7 +34,7 @@ function Index() {
       <div className="banner">
         <img
           alt="Soft pink evening primrose flowers in the dusk"
-          src={banner.url}
+          src={BANNER_URL}
           width={735}
           height={245}
           fetchPriority="high"
@@ -55,9 +56,8 @@ function Index() {
             </span>
           </h1>
           <p className="sub">
-            a full stack &amp; AI application developer from Bhopal who loves building clean,
-            reliable web apps where logic, design, and the little details come together to create
-            useful experiences.
+            Full-stack developer. I build web apps and AI projects, and I like the parts where
+            clean logic, good design and small details come together into something useful.
           </p>
         </div>
         <IdCard />
@@ -95,8 +95,15 @@ function Index() {
             <a href="https://github.com/VaniNarwani23" target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://www.linkedin.com/in/vani-narwani-50a239274/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               LinkedIn
+            </a>
+            <a href="https://x.com/VaniCodes" target="_blank" rel="noopener noreferrer">
+              X
             </a>
             <a href="mailto:vaninarwani@gmail.com">Mail</a>
             <Link to="/resume">Resume</Link>
