@@ -1,13 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-const BANNER_URL = "/media/cover.jpg";
+import banner from "@/assets/banner.jpg.asset.json";
 import { Heatmap } from "@/components/site/Heatmap";
 import { IdCard } from "@/components/site/IdCard";
 import { TechStack } from "@/components/site/TechStack";
 
 const TITLE = "Vani Narwani — Full Stack Developer";
 const DESCRIPTION =
-  "Vani Narwani is a full-stack developer building web applications where thoughtful design meets clean, scalable code.";
+  "Vani Narwani is a full stack developer building web apps, REST APIs and AI products with React, Node.js, Python and PostgreSQL.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -33,7 +33,7 @@ function Index() {
       <div className="banner">
         <img
           alt="Soft pink evening primrose flowers in the dusk"
-          src={BANNER_URL}
+          src={banner.url}
           width={735}
           height={245}
           fetchPriority="high"
@@ -55,9 +55,9 @@ function Index() {
             </span>
           </h1>
           <p className="sub">
-            Full-stack developer and BCA student. I build web apps where thoughtful design meets
-            clean code by day, and tinker with AI side projects by night. Occasionally the
-            tinkering turns into the product.
+            a full stack &amp; AI application developer from Bhopal who loves building clean,
+            reliable web apps where logic, design, and the little details come together to create
+            useful experiences.
           </p>
         </div>
         <IdCard />
@@ -66,19 +66,24 @@ function Index() {
       <section className="sec" id="about">
         <h2 className="ab">About</h2>
         <div className="in ab-t">
-          <p>I&rsquo;m currently pursuing my BCA at Barkatullah University, Bhopal.</p>
           <p>
-            I enjoy working across the stack, from designing database schemas and building APIs to
-            creating interfaces that are intuitive and easy to use.
+            Namaste! I&rsquo;m Vani, a developer who loves turning ideas into working products and
+            figuring out what makes them tick.
           </p>
           <p>
-            Previously, I worked as a Full Stack Developer Intern at Innobimb Infotech, where I
-            built six application modules. I also worked at Netlink Software Group, processing and
-            validating large volumes of vehicle data in an AI-enabled production workflow.
+            I&rsquo;m deeply interested in{" "}
+            <b>full stack development, REST APIs, databases, and AI-powered applications</b>. I
+            enjoy going from the database schema all the way to the React interface, and learning
+            by building real-world systems.
           </p>
           <p>
-            I&rsquo;m particularly interested in full-stack engineering, backend systems,
-            databases, and building products that solve practical problems.
+            I work with <b>React, Node.js, Python, and PostgreSQL</b>, and I build multi-agent
+            systems with Google ADK and Gemini. At Innobimb Infotech I delivered six
+            production-ready full-stack modules.
+          </p>
+          <p>
+            I&rsquo;m finishing my BCA at Barkatullah University (2027), and I enjoy turning
+            business requirements into software people can rely on.
           </p>
         </div>
       </section>
@@ -90,10 +95,10 @@ function Index() {
             <a href="https://github.com/VaniNarwani23" target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
-            <a href="https://www.linkedin.com/in/vani-narwani-50a239274/" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
               LinkedIn
             </a>
-            <a href="mailto:vaninarwani@gmail.com">Email</a>
+            <a href="mailto:vaninarwani@gmail.com">Mail</a>
             <Link to="/resume">Resume</Link>
           </div>
         </div>
@@ -109,7 +114,7 @@ function Index() {
               <h3>Charchit</h3>
               <span className="yr">2025</span>
             </div>
-            <p className="k">QR + NFC customer engagement platform for local businesses in India.</p>
+            <p className="k">QR + NFC customer engagement platform for local shops.</p>
             <div className="tags">
               <span className="t">React.js</span>
               <span className="t">Python</span>
@@ -123,8 +128,7 @@ function Index() {
               <span className="yr">2026</span>
             </div>
             <p className="k">
-              AI-powered portfolio builder. Selected among the top 1,000 of 10,000+ in the OpenAI
-              &times; Outskill AI Builders Hackathon.
+              AI portfolio builder. Top 1,000 of 10,000+ at the OpenAI &times; Outskill hackathon.
             </p>
             <div className="tags">
               <span className="t">Next.js</span>
@@ -148,7 +152,7 @@ function Index() {
         <div className="in">
           <Heatmap />
           <div className="leg">
-            <span>404 contributions in the last year.</span>
+            <span>404 contributions in the last year</span>
             <span>
               Less <i className="l0" />
               <i className="l1" />
@@ -161,6 +165,7 @@ function Index() {
       </section>
 
       <figure className="q">
+        <i aria-hidden="true" />
         <p>
           &ldquo;You have the right to perform your actions, but never to the fruits of your
           actions.
@@ -168,14 +173,14 @@ function Index() {
           Never consider yourself to be the cause of the results of your activities, nor be
           attached to inaction.&rdquo;
         </p>
-        <cite>&mdash; Bhagavad Gita 2.47</cite>
+        <cite>&mdash; Bhagavad Gita</cite>
       </figure>
 
       <div className="cta hl" style={dashedTop}>
         <h2>Scrolled this far?</h2>
-        <p>If something I&rsquo;ve built caught your attention, I&rsquo;d love to hear from you.</p>
+        <p>If you&rsquo;ve read this far, you might be interested in what I do.</p>
         <a className="btn" href="mailto:vaninarwani@gmail.com">
-          Let&rsquo;s talk!
+          Let&rsquo;s Talk
         </a>
       </div>
     </div>
