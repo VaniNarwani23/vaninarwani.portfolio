@@ -1,0 +1,125 @@
+diff --git a/src/portfolio.css b/src/portfolio.css
+index ec15c9b..d9bfc2f 100644
+--- a/src/portfolio.css
++++ b/src/portfolio.css
+@@ -154,3 +154,27 @@ body{background-image:linear-gradient(var(--wrap),var(--wrap)),var(--ging)}
+ @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #oneko.zz::after{color:#fff}}
+ /* Light mode: thinner white veil so the pink-and-white checks read a little stronger */
+ :root{--wrap:rgba(255,253,252,.8)}
++
++/* ---- intro buttons, about extras, extra responsiveness ---- */
++:root{--g:#059669}
++:root[data-theme="dark"]{--g:#34d399}
++@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:#34d399}}
++img,svg,video{max-width:100%}
++.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
++.hero-cta .btn{height:40px;padding:0 18px;border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center;font-size:15px;font-weight:600;background:var(--card);color:var(--fg)}
++.hero-cta .btn:hover{border-color:var(--mut)}
++.hero-cta .btn-pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
++.hero-cta .more-link{font-size:15px;color:var(--mut);padding:0 6px}.hero-cta .more-link:hover{color:var(--fg)}
++.ab-lead{font:700 clamp(24px,4.4vw,32px)/1.2 'Geist',sans-serif!important;letter-spacing:-.02em;color:var(--fg)!important;margin:0 0 18px!important}
++.hl-g{color:var(--g);font-weight:700}
++.ab-quote{margin:26px 0 0;max-width:62ch;padding:2px 0 2px 16px;border-left:2px solid var(--line);font-style:italic;font-size:16px;line-height:1.65;color:var(--mut)}
++.ab-quote cite{display:block;margin-top:8px;font-size:14px;font-style:normal}
++.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
++.pill{padding:5px 14px;border-radius:999px;font-size:14px;font-weight:500;border:1px solid}
++.p1{color:#0ea5e9;border-color:#0ea5e955;background:#0ea5e914}
++.p2{color:var(--g);border-color:#10b98155;background:#10b98114}
++.p3{color:#d9a400;border-color:#d9a40055;background:#d9a40014}
++.p4{color:#8b5cf6;border-color:#8b5cf655;background:#8b5cf614}
++body{overflow-x:hidden}
++@media (max-width:900px){.hero{padding:0 28px 32px}.sec>h2.ab{padding:24px 28px 0}.ab-t{padding:14px 28px 30px!important}}
++@media (max-width:640px){.hero .sub{max-width:none}.hero-cta .btn{flex:1 1 auto;justify-content:center}.hero-cta .more-link{flex-basis:100%;padding:4px 0}.ab-t p{font-size:16.5px}}
+diff --git a/src/routes/index.tsx b/src/routes/index.tsx
+index b9a45aa..09b3303 100644
+--- a/src/routes/index.tsx
++++ b/src/routes/index.tsx
+@@ -43,7 +43,7 @@ function Index() {
+         <div className="hero-txt">
+           <h1>
+             <span className="u">
+-              Hi, I&rsquo;m Vani
++              Hi, I&rsquo;m Palak
+               <svg viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true">
+                 <path
+                   d="M2 6 C 40 1, 80 9, 120 5 S 200 2, 240 6 S 285 7, 298 4"
+@@ -55,10 +55,19 @@ function Index() {
+             </span>
+           </h1>
+           <p className="sub">
+-            Full-stack developer and BCA student. I build web apps where thoughtful design meets
+-            clean code by day, and tinker with AI side projects by night. Occasionally the
+-            tinkering turns into the product.
++            A designer and design engineer &mdash; I make cool things.
+           </p>
++          <div className="hero-cta">
++            <Link to="/resume" className="btn btn-pri">
++              Resume
++            </Link>
++            <a href="mailto:vaninarwani@gmail.com" className="btn">
++              Reach out
++            </a>
++            <a href="#about" className="more-link">
++              More about me &rarr;
++            </a>
++          </div>
+         </div>
+         <IdCard />
+       </div>
+@@ -66,20 +75,38 @@ function Index() {
+       <section className="sec" id="about">
+         <h2 className="ab">About</h2>
+         <div className="in ab-t">
+-          <p>I&rsquo;m currently pursuing my BCA at Barkatullah University, Bhopal.</p>
++          <p className="ab-lead">Design it. Build it. Make it feel good.</p>
+           <p>
+-            I enjoy working across the stack, from designing database schemas and building APIs to
+-            creating interfaces that are intuitive and easy to use.
++            I&rsquo;m Palak &mdash; a <span className="hl-g">designer</span> and{" "}
++            <span className="hl-g">design engineer</span> who makes cool things for the web.
+           </p>
+           <p>
+-            Previously, I worked as a Full Stack Developer Intern at Innobimb Infotech, where I
+-            built six application modules. I also worked at Netlink Software Group, processing and
+-            validating large volumes of vehicle data in an AI-enabled production workflow.
++            I enjoy the space between how something looks and how it works: the database behind a
++            screen, the API under a button, and the small details that make an interface feel
++            easy. I&rsquo;m particularly interested in <b>full-stack engineering</b>,{" "}
++            <b>backend systems</b>, and <b>thoughtful UI</b>.
+           </p>
+           <p>
+-            I&rsquo;m particularly interested in full-stack engineering, backend systems,
+-            databases, and building products that solve practical problems.
++            Before this, I worked as a Full Stack Developer Intern at Innobimb Infotech, where I
++            built six application modules, and at Netlink Software Group, validating large volumes
++            of vehicle data in an AI-enabled production workflow.
+           </p>
++          <p>
++            I like <b>learning, trying new tools</b>, and figuring things out along the way.
++            There&rsquo;s always something more to understand, and I guess that&rsquo;s what keeps
++            this fun.
++          </p>
++          <blockquote className="ab-quote">
++            You have a right to perform your duty, but you are not entitled to the fruits of your
++            actions.
++            <cite>&middot; Bhagavad Gita &middot; Karma Yoga</cite>
++          </blockquote>
++          <div className="pills">
++            <span className="pill p1">Design</span>
++            <span className="pill p2">Frontend</span>
++            <span className="pill p3">Backend</span>
++            <span className="pill p4">Curious</span>
++          </div>
+         </div>
+       </section>
+ 
+@@ -93,6 +120,9 @@ function Index() {
+             <a href="https://www.linkedin.com/in/vani-narwani-50a239274/" target="_blank" rel="noopener noreferrer">
+               LinkedIn
+             </a>
++            <a href="https://x.com/VaniCodes" target="_blank" rel="noopener noreferrer">
++              X
++            </a>
+             <a href="mailto:vaninarwani@gmail.com">Email</a>
+             <Link to="/resume">Resume</Link>
+           </div>
