@@ -32,6 +32,9 @@ export function SiteNav({ onSearch }: { onSearch: () => void }) {
       <Link className="l" to="/" activeOptions={{ exact: true }}>
         Home
       </Link>
+      <Link className="l" to="/about">
+       About
+      </Link>
       <Link className="l" to="/projects">
         Projects
       </Link>

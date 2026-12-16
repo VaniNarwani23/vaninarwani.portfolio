@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 const PAGES = [
   { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
   { label: "Projects", to: "/projects" },
   { label: "Experience", to: "/experience" },
   { label: "Resume", to: "/resume" },
