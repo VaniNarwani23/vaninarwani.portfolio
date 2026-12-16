@@ -55,53 +55,15 @@ function Index() {
             </span>
           </h1>
           <p className="sub">Full-stack developer &mdash; I build cool things, from database to design &#10024;</p>
-          <div className="hero-cta">
-            <Link to="/resume" className="btn btn-pri">
-              Resume
-            </Link>
-            <a href="mailto:vaninarwani@gmail.com" className="btn">
-              Reach out
-            </a>
-            <a href="#about" className="more-link">
-              More about me &rarr;
-            </a>
-          </div>
+          <Link
+            to="/about"
+            style={{ display: "inline-block", marginTop: 16, fontSize: 15, color: "var(--mut)" }}
+          >
+            More about me &rarr;
+          </Link>
         </div>
         <IdCard />
       </div>
-
-      <section className="sec" id="about">
-        <h2 className="ab">About</h2>
-        <div className="in ab-t">
-          <p className="ab-lead">From database to design, I build the whole thing.</p>
-          <p>
-            A <span className="hl-g">full-stack developer</span> who builds web apps and{" "}
-            <span className="hl-g">AI projects</span>.
-          </p>
-          <p>
-            I enjoy understanding how the pieces of a product connect: the database behind a
-            screen, the API under a button, and the small details that make an interface feel
-            easy. I&rsquo;m particularly interested in <b>full-stack engineering</b>,{" "}
-            <b>backend systems</b>, and <b>databases</b>.
-          </p>
-          <p>
-            Before this, I worked as a Full Stack Developer Intern at Innobimb Infotech, where I
-            built six application modules, and at Netlink Software Group, validating large volumes
-            of vehicle data in an AI-enabled production workflow.
-          </p>
-          <p>
-            I like <b>learning, trying new tools</b>, and figuring things out along the way.
-            There&rsquo;s always something more to understand, and I guess that&rsquo;s what keeps
-            this fun.
-          </p>
-          <div className="pills">
-            <span className="pill p1">Full-stack</span>
-            <span className="pill p2">Backend</span>
-            <span className="pill p3">AI</span>
-            <span className="pill p4">Curious</span>
-          </div>
-        </div>
-      </section>
 
       <section className="sec hl" id="contact">
         <h2 style={dashedTop}>Contact</h2>
