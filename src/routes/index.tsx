@@ -1,14 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+const BANNER_URL = "/media/cover.jpg";
 import { Heatmap } from "@/components/site/Heatmap";
 import { IdCard } from "@/components/site/IdCard";
 import { TechStack } from "@/components/site/TechStack";
 
-const BANNER_URL ="media/cover.jpg";
-
 const TITLE = "Vani Narwani — Full Stack Developer";
 const DESCRIPTION =
-  "Vani Narwani is a full stack developer building web apps, REST APIs and AI products with React, Node.js, Python and PostgreSQL.";
+  "Vani Narwani is a full-stack developer building web applications where thoughtful design meets clean, scalable code.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -55,10 +54,18 @@ function Index() {
               </svg>
             </span>
           </h1>
-          <p className="sub">
-            Full-stack developer. I build web apps and AI projects, and I like the parts where
-            clean logic, good design and small details come together into something useful.
-          </p>
+          <p className="sub">Full-stack developer &mdash; I build cool things, from database to design &#10024;</p>
+          <div className="hero-cta">
+            <Link to="/resume" className="btn btn-pri">
+              Resume
+            </Link>
+            <a href="mailto:vaninarwani@gmail.com" className="btn">
+              Reach out
+            </a>
+            <a href="#about" className="more-link">
+              More about me &rarr;
+            </a>
+          </div>
         </div>
         <IdCard />
       </div>
@@ -66,25 +73,33 @@ function Index() {
       <section className="sec" id="about">
         <h2 className="ab">About</h2>
         <div className="in ab-t">
+          <p className="ab-lead">From database to design, I build the whole thing.</p>
           <p>
-            Namaste! I&rsquo;m Vani, a developer who loves turning ideas into working products and
-            figuring out what makes them tick.
+            A <span className="hl-g">full-stack developer</span> who builds web apps and{" "}
+            <span className="hl-g">AI projects</span>.
           </p>
           <p>
-            I&rsquo;m deeply interested in{" "}
-            <b>full stack development, REST APIs, databases, and AI-powered applications</b>. I
-            enjoy going from the database schema all the way to the React interface, and learning
-            by building real-world systems.
+            I enjoy understanding how the pieces of a product connect: the database behind a
+            screen, the API under a button, and the small details that make an interface feel
+            easy. I&rsquo;m particularly interested in <b>full-stack engineering</b>,{" "}
+            <b>backend systems</b>, and <b>databases</b>.
           </p>
           <p>
-            I work with <b>React, Node.js, Python, and PostgreSQL</b>, and I build multi-agent
-            systems with Google ADK and Gemini. At Innobimb Infotech I delivered six
-            production-ready full-stack modules.
+            Before this, I worked as a Full Stack Developer Intern at Innobimb Infotech, where I
+            built six application modules, and at Netlink Software Group, validating large volumes
+            of vehicle data in an AI-enabled production workflow.
           </p>
           <p>
-            I&rsquo;m finishing my BCA at Barkatullah University (2027), and I enjoy turning
-            business requirements into software people can rely on.
+            I like <b>learning, trying new tools</b>, and figuring things out along the way.
+            There&rsquo;s always something more to understand, and I guess that&rsquo;s what keeps
+            this fun.
           </p>
+          <div className="pills">
+            <span className="pill p1">Full-stack</span>
+            <span className="pill p2">Backend</span>
+            <span className="pill p3">AI</span>
+            <span className="pill p4">Curious</span>
+          </div>
         </div>
       </section>
 
@@ -95,17 +110,13 @@ function Index() {
             <a href="https://github.com/VaniNarwani23" target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
-            <a
-              href="https://www.linkedin.com/in/vani-narwani-50a239274/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://www.linkedin.com/in/vani-narwani-50a239274/" target="_blank" rel="noopener noreferrer">
               LinkedIn
             </a>
             <a href="https://x.com/VaniCodes" target="_blank" rel="noopener noreferrer">
               X
             </a>
-            <a href="mailto:vaninarwani@gmail.com">Mail</a>
+            <a href="mailto:vaninarwani@gmail.com">Email</a>
             <Link to="/resume">Resume</Link>
           </div>
         </div>
@@ -121,7 +132,7 @@ function Index() {
               <h3>Charchit</h3>
               <span className="yr">2025</span>
             </div>
-            <p className="k">QR + NFC customer engagement platform for local shops.</p>
+            <p className="k">QR + NFC customer engagement platform for local businesses in India.</p>
             <div className="tags">
               <span className="t">React.js</span>
               <span className="t">Python</span>
@@ -135,7 +146,8 @@ function Index() {
               <span className="yr">2026</span>
             </div>
             <p className="k">
-              AI portfolio builder. Top 1,000 of 10,000+ at the OpenAI &times; Outskill hackathon.
+              AI-powered portfolio builder. Selected among the top 1,000 of 10,000+ in the OpenAI
+              &times; Outskill AI Builders Hackathon.
             </p>
             <div className="tags">
               <span className="t">Next.js</span>
@@ -159,7 +171,7 @@ function Index() {
         <div className="in">
           <Heatmap />
           <div className="leg">
-            <span>404 contributions in the last year</span>
+            <span>404 contributions in the last year.</span>
             <span>
               Less <i className="l0" />
               <i className="l1" />
@@ -172,22 +184,18 @@ function Index() {
       </section>
 
       <figure className="q">
-        <i aria-hidden="true" />
         <p>
-          &ldquo;You have the right to perform your actions, but never to the fruits of your
-          actions.
-          <br />
-          Never consider yourself to be the cause of the results of your activities, nor be
-          attached to inaction.&rdquo;
+          &ldquo;You have a right to perform your duty, but you are not entitled to the fruits of
+          your actions.&rdquo;
         </p>
-        <cite>&mdash; Bhagavad Gita</cite>
+        <cite>&middot; Bhagavad Gita &middot; Karma Yoga</cite>
       </figure>
 
       <div className="cta hl" style={dashedTop}>
         <h2>Scrolled this far?</h2>
-        <p>If you&rsquo;ve read this far, you might be interested in what I do.</p>
+        <p>If something I&rsquo;ve built caught your attention, I&rsquo;d love to hear from you.</p>
         <a className="btn" href="mailto:vaninarwani@gmail.com">
-          Let&rsquo;s Talk
+          Let&rsquo;s talk!
         </a>
       </div>
     </div>
