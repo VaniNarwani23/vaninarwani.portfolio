@@ -29,11 +29,11 @@ export function SiteNav({ onSearch }: { onSearch: () => void }) {
       <Link className="logo" to="/">
         Vani
       </Link>
-      <Link className="l" to="/" activeOptions={{ exact: true }}>
+      <Link className="l hide-sm" to="/" activeOptions={{ exact: true }}>
         Home
       </Link>
-      <Link className="l" to="/about">
-       About
+      <Link className="l hide-sm" to="/about">
+        About
       </Link>
       <Link className="l" to="/projects">
         Projects
@@ -66,6 +66,12 @@ export function SiteNav({ onSearch }: { onSearch: () => void }) {
           </svg>
         </button>
         <div className="menu">
+          <Link className="show-sm" to="/" activeOptions={{ exact: true }}>
+            Home
+          </Link>
+          <Link className="show-sm" to="/about">
+            About
+          </Link>
           <Link to="/resume">Resume</Link>
           <Link to="/" hash="contact">
             Contact

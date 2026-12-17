@@ -154,3 +154,13 @@ body{background-image:linear-gradient(var(--wrap),var(--wrap)),var(--ging)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #oneko.zz::after{color:#fff}}
 /* Light mode: thinner white veil so the pink-and-white checks read a little stronger */
 :root{--wrap:rgba(255,253,252,.8)}
+/* ---- phones: keep the top bar inside the screen (Home and About move into the More menu) ---- */
+.menu a.show-sm{display:none}
+@media (max-width:560px){
+  nav{padding:10px 12px;gap:2px}
+  nav a.l.hide-sm{display:none}
+  .menu a.show-sm{display:block}
+  nav a.l,.more>button{padding:6px 6px;font-size:14px}
+  #theme{margin-left:2px}
+  .logo{font-size:28px}
+}
