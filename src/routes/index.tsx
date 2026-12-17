@@ -206,17 +206,6 @@ function Index() {
         <h2 style={dashedTop}>GitHub Activity</h2>
         <div className="in">
           <Heatmap />
-
-          <div className="leg">
-            <span>404 contributions in the last year.</span>
-            <span>
-              Less <i className="l0" />
-              <i className="l1" />
-              <i className="l2" />
-              <i className="l3" />
-              <i className="l4" /> More
-            </span>
-          </div>
         </div>
       </section>
 
