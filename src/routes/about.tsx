@@ -35,7 +35,7 @@ function About() {
 
         <p>
           Hey, I'm <span className="hl-g">Vani</span> — a Full-Stack Developer
-          from India who enjoys turning ideas into working software. I'm
+          from Bhopal, India who enjoys turning ideas into working software. I'm
           interested in the intersection of engineering, design, and
           technology, especially building products that solve practical,
           real-world problems.
